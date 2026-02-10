@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'ASHRF.IN | Chartered Accountant + Tech Architect',
-  description: 'Bridging certified accounting and modern engineering. ACCA Chartered Accountant building financial infrastructure.',
-  keywords: 'ACCA, Chartered Accountant, ERP, Odoo, Finance, Automation, Dubai',
+  title: 'ashrf.in | Chartered Accountant + Tech Architect',
+  description: 'Bridging certified accounting and modern engineering. ACCA Chartered Accountant building financial infrastructure in Dubai.',
+  keywords: ['ACCA', 'Chartered Accountant', 'ERP', 'Odoo', 'Finance', 'Automation', 'Dubai'],
   authors: [{ name: 'ashrf' }],
   openGraph: {
-    title: 'ASHRF.IN',
-    description: 'Chartered Accountant + Tech Stack Architect',
+    title: 'ashrf.in | Chartered Accountant + Tech Architect',
+    description: 'Building financial infrastructure that scales',
     type: 'website',
   },
 }
@@ -19,8 +19,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scanlines noise">
-      <body className="crt-glow">{children}</body>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+      </head>
+      <body className="font-sans">{children}</body>
     </html>
   )
 }

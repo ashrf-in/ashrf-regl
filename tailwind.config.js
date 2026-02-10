@@ -1,47 +1,39 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        background: '#0a0a0a',
-        foreground: '#e5e5e5',
-        primary: '#00ff88',
-        muted: '#333333',
-        'muted-foreground': '#666666',
-        accent: '#00ff88',
-        terminal: '#0d1117',
+        background: '#fafafa',
+        foreground: '#1a1a1a',
+        primary: '#4ade80',
+        'primary-dark': '#22c55e',
+        muted: '#f4f4f5',
+        'muted-foreground': '#71717a',
+        border: '#e4e4e7',
+        accent: '#18181b',
       },
       fontFamily: {
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-        display: ['JetBrains Mono', 'monospace'],
       },
       animation: {
-        'scanline': 'scanline 8s linear infinite',
-        'flicker': 'flicker 0.15s infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-        'typing': 'typing 3.5s steps(40, end)',
+        'fade-in': 'fadeIn 0.6s ease-out forwards',
+        'slide-up': 'slideUp 0.6s ease-out forwards',
+        'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
       },
       keyframes: {
-        scanline: {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100vh)' },
+        fadeIn: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        flicker: {
+        slideUp: {
+          '0%': { opacity: '0', transform: 'translateY(40px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        pulseSoft: {
           '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.8' },
-        },
-        glow: {
-          'from': { textShadow: '0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 30px #00ff88' },
-          'to': { textShadow: '0 0 5px #00ff88, 0 0 10px #00ff88' },
-        },
-        typing: {
-          'from': { width: '0' },
-          'to': { width: '100%' },
+          '50%': { opacity: '0.7' },
         },
       },
     },
